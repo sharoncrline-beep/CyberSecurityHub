@@ -18,7 +18,8 @@ public class SecurityLogger {
         return instance;
     
     }
-    //! [UAS] - Bukti Pemahaman
+    //! [UAS] - Bukti Pemahaman : Constructor dibuat private agar objek SecurityLogger
+    //! hanya bisa dibuat satu kali lewat getInstance(), mencegah banyak instance logger
     public synchronized void catatLog(String aksi) {
         logList.add(aksi);
         System.out.println("SECURITY LOG >> " + aksi);

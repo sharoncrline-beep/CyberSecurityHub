@@ -44,7 +44,8 @@ public class MainGUI extends JFrame {
         JButton btnTambah = new JButton("Tambahkan");
         gbc.gridx = 1; gbc.gridy = 2;
         panel.add(btnTambah, gbc);
-
+        //! [UAS] - Bukti Pemahaman: menggunakan Lambda Expression sebagai pengganti
+        //! class ActionListener anonim, agar kode lebih ringkas saat tombol diklik
         btnTambah.addActionListener(e -> tambahDataAction());
 
         return panel;
@@ -61,7 +62,8 @@ public class MainGUI extends JFrame {
         return new JScrollPane(table);
     }
     private void refreshTable() {
-        //! [UAS] - Bukti Pemahaman
+        //! [UAS] - Bukti Pemahaman : tabel dikosongkan dulu sebelum diisi ulang,
+        //! supaya data dari MySQL tidak dobel/menumpuk tiap kali refresh dipanggil
         tableModel.setRowCount(0);
 
         List<Target> daftarTarget = targetDAO.getAllTarget();

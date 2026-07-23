@@ -10,7 +10,8 @@ public class TargetDAO {
 
 public void simpanTarget(Target t) {
 
-        //! [UAS] - Bukti Pemahaman
+        //! [UAS] - Bukti Pemahaman : PreparedStatement dipakai (bukan Statement biasa)
+        //! agar nilai input aman dari SQL Injection lewat tanda "?" sebagai placeholder
         String sql = "INSERT INTO bounty_list (nama_target, harga_bounty) VALUES (?, ?)";
 
         try (Connection conn = KoneksiDatabase.getConnection();
